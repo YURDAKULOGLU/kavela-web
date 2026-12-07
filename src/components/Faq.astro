@@ -1,0 +1,9 @@
+---
+import { faqs } from '../data/works';
+interface Props { only?: number[] }
+const { only } = Astro.props;
+const list = only ? faqs.filter((_, i) => only.includes(i)) : faqs;
+---
+<div class="faq">
+  {list.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+</div>

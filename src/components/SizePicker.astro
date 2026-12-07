@@ -1,0 +1,95 @@
+---
+// "Aynı masa, sizin ölçünüzde": the Kanlıca table photographed at four lengths and in three woods.
+// Choosing a length and a wood swaps the photograph and writes the WhatsApp message.
+import Pic from './Pic.astro';
+import Wa from './Wa.astro';
+import { waHref, tl } from '../data/site';
+const lengths = [
+  { cm: 140, w: 80, seats: 4 }, { cm: 180, w: 90, seats: 6 }, { cm: 240, w: 100, seats: 8 }, { cm: 300, w: 105, seats: 10 },
+];
+const woods = [
+  { id: 'mese', label: 'Meşe', color: '#C9A678' }, { id: 'ceviz', label: 'Ceviz', color: '#5B3F2E' }, { id: 'disbudak', label: 'Dişbudak', color: '#E6D3B0' },
+];
+const shot = (wood: string, cm: number) => (wood === 'mese' && cm === 180 ? 'p_kanlica' : `k_${wood}_${cm}`);
+const first = 'Merhaba, Kanlıca yemek masasını 180 × 90 cm, meşe olarak istiyorum. Stoktaki masa için teslim günü alabilir miyim?';
+---
+<div class="sp" data-sizepicker>
+  <div class="sp-stage frame" data-reveal-img>
+    {woods.flatMap((wd) => lengths.map((l) => (
+      <Pic name={shot(wd.id, l.cm)} alt={`Kanlıca yemek masası, ${l.cm} cm, ${wd.label.toLocaleLowerCase('tr')}`} sizes="(min-width: 1000px) 46vw, 92vw" widths={[480, 800, 1200]}
+        class={wd.id === 'mese' && l.cm === 180 ? 'is-on' : ''} data-shot={`${wd.id}-${l.cm}`} />
+    )))}
+    <p class="sp-dim num" aria-hidden="true"><span data-sp-dim>180 × 90 cm</span></p>
+  </div>
+  <div class="sp-panel">
+    <fieldset>
+      <legend>Boy</legend>
+      <div class="chips">
+        {lengths.map((l) => (
+          <label class="chip"><input type="radio" name="sp-len" value={l.cm} data-w={l.w} data-seats={l.seats} checked={l.cm === 180} /><span class="num">{l.cm} cm</span></label>
+        ))}
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Ağaç</legend>
+      <div class="chips">
+        {woods.map((wd) => (
+          <label class="chip"><input type="radio" name="sp-wood" value={wd.id} data-label={wd.label} checked={wd.id === 'mese'} /><span><i class="swatch" style={`background:${wd.color}`}></i>{wd.label}</span></label>
+        ))}
+      </div>
+    </fieldset>
+    <div class="sp-sum" aria-live="polite">
+      <p class="display h-s" data-sp-title>Kanlıca · 180 × 90 cm · meşe</p>
+      <p class="muted" data-sp-note>6 kişilik. Bu ölçü mağazada hazır: {tl(68500)}, 3 iş gününde teslim.</p>
+    </div>
+    <a class="btn btn-paper" href={waHref(first)} data-wa data-wa-text={first} data-sp-cta><Wa /> <span data-sp-cta-label>Bu masayı isteyin</span></a>
+  </div>
+</div>
+
+<style>
+  .sp { display: grid; gap: clamp(28px, 4vw, 72px); align-items: center; }
+  @media (min-width: 1000px) { .sp { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); } }
+  .sp-stage { aspect-ratio: 4 / 5; max-height: 82svh; width: 100%; }
+  @media (max-width: 999px) { .sp-stage { aspect-ratio: 1; } }
+  .sp-stage :global(img) { position: absolute; inset: 0; opacity: 0; transition: opacity .7s var(--ease), transform 1.4s var(--ease); }
+  .sp-stage :global(img.is-on) { opacity: 1; }
+  .sp-dim { position: absolute; left: 14px; bottom: 14px; background: color-mix(in srgb, var(--paper) 90%, transparent); color: var(--ink); backdrop-filter: blur(8px); border-radius: 999px; padding: .5em 1em; font-weight: 600; font-size: .95rem; }
+  .sp-panel { display: grid; gap: 28px; }
+  fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 12px; }
+  legend { font-size: .88rem; font-weight: 600; padding: 0; margin-bottom: 12px; color: color-mix(in srgb, var(--paper) 72%, transparent); }
+  .sp-sum { display: grid; gap: 8px; padding-top: 24px; border-top: 1px solid color-mix(in srgb, var(--paper) 22%, transparent); min-height: 7.2em; align-content: start; }
+  .sp-panel .btn { justify-self: start; }
+</style>
+
+<script>
+  const init = () => {
+    document.querySelectorAll<HTMLElement>('[data-sizepicker]').forEach((root) => {
+      const title = root.querySelector('[data-sp-title]')!;
+      const note = root.querySelector('[data-sp-note]')!;
+      const dim = root.querySelector('[data-sp-dim]')!;
+      const cta = root.querySelector<HTMLAnchorElement>('[data-sp-cta]')!;
+      const ctaLabel = root.querySelector('[data-sp-cta-label]')!;
+      const update = () => {
+        const len = root.querySelector<HTMLInputElement>('input[name="sp-len"]:checked')!;
+        const wood = root.querySelector<HTMLInputElement>('input[name="sp-wood"]:checked')!;
+        const cm = Number(len.value), w = Number(len.dataset.w), seats = len.dataset.seats;
+        const woodName = wood.dataset.label!.toLocaleLowerCase('tr');
+        const stock = cm === 180 && wood.value === 'mese';
+        root.querySelectorAll<HTMLElement>('[data-shot]').forEach((el) => el.classList.toggle('is-on', el.dataset.shot === `${wood.value}-${cm}`));
+        title.textContent = `Kanlıca · ${cm} × ${w} cm · ${woodName}`;
+        dim.textContent = `${cm} × ${w} cm`;
+        note.textContent = stock
+          ? `${seats} kişilik. Bu ölçü mağazada hazır: 68.500 TL, 3 iş gününde teslim.`
+          : `${seats} kişilik. Bu ölçü sizin için yapılır: fiyatı 3 iş günü içinde yazarız, onayınızdan sonra 4-6 haftada teslim ederiz.`;
+        const msg = stock
+          ? `Merhaba, Kanlıca yemek masasını ${cm} × ${w} cm, ${woodName} olarak istiyorum. Stoktaki masa için teslim günü alabilir miyim?`
+          : `Merhaba, Kanlıca yemek masasını ${cm} × ${w} cm, ${woodName} olarak yaptırmak istiyorum. Fiyat ve teslim tarihi alabilir miyim?`;
+        cta.dataset.waText = msg;
+        cta.href = cta.href.split('?')[0] + '?text=' + encodeURIComponent(msg);
+        ctaLabel.textContent = stock ? 'Bu masayı isteyin' : 'Bu ölçünün fiyatını sorun';
+      };
+      root.addEventListener('change', update);
+    });
+  };
+  document.addEventListener('astro:page-load', init);
+</script>

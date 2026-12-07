@@ -1,0 +1,195 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import Wa from '../components/Wa.astro';
+import Faq from '../components/Faq.astro';
+import { url, waHref } from '../data/site';
+import { works, steps } from '../data/works';
+const kinds = ['Kitaplık', 'Yemek masası', 'Gömme dolap', 'Vestiyer', 'TV ünitesi', 'Cumba / pencere önü', 'Başka bir şey'];
+const woods = ['Meşe', 'Ceviz', 'Dişbudak', 'Kararsızım'];
+const hello = 'Merhaba, özel üretim için yazıyorum.';
+---
+<Base title="Özel üretim" description="Ölçüye özel mobilya: kitaplık, gömme dolap, vestiyer, yemek masası. Çizim ve fiyat 3 iş gününde, teslim 4-6 haftada. Kadıköy Hasanpaşa." current="ozel-uretim/">
+  <section class="top wrap">
+    <div class="top-txt">
+      <p class="eyebrow">Özel üretim</p>
+      <h1 class="display h-xl">Evin ölçüsü belli. Mobilyayı ona göre yaparız.</h1>
+      <p class="lede">Duvardan duvara kitaplık, eğimli tavana dolap, cumbaya oturma sırası, on kişilik masa. Yerinde ölçeriz, çizeriz; siz onaylayınca üretiriz.</p>
+      <div class="top-actions">
+        <a class="btn btn-ink" href="#talep">Ölçünüzü yazın <span class="arrow" aria-hidden="true">↓</span></a>
+        <a class="btn btn-line" href="#isler">Yaptığımız işler</a>
+      </div>
+      <ul class="top-facts">
+        <li><strong>3 iş günü</strong><span>çizim ve yazılı fiyat</span></li>
+        <li><strong>4-6 hafta</strong><span>onaydan teslime</span></li>
+        <li><strong>%40</strong><span>kapora, kalanı teslimde</span></li>
+      </ul>
+    </div>
+    <div class="frame top-img"><Pic name="c_cihangir" alt={works[0].alt} sizes="(min-width: 900px) 44vw, 92vw" eager /></div>
+  </section>
+
+  <section class="sec" id="isler">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow" data-reveal>Teslim ettiklerimiz</p>
+        <h2 class="display h-l" data-reveal>Altı ev, altı ölçü.</h2>
+      </div>
+      <div class="jobs">
+        {works.map((w, i) => (
+          <article class={`job ${i % 2 ? 'flip' : ''}`}>
+            <div class="frame" data-reveal-img><Pic name={w.image} alt={w.alt} sizes="(min-width: 900px) 56vw, 92vw" /></div>
+            <div class="job-txt" data-reveal>
+              <p class="job-place">{w.place}</p>
+              <h3 class="display h-m">{w.title}</h3>
+              <p class="num">{w.meta}</p>
+              <p class="num">{w.weeks}</p>
+              <p class="muted">{w.note}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec on-dark">
+    <div class="wrap how">
+      <div class="how-head">
+        <p class="eyebrow" data-reveal>Nasıl işliyor</p>
+        <h2 class="display h-l" data-reveal>Çizimi siz onaylamadan üretime başlanmaz.</h2>
+        <div class="frame r32 how-img" data-reveal-img><Pic name="w_drawing" alt="Tezgâhta ölçülü kitaplık çizimi ve ağaç örnekleri" sizes="(min-width: 900px) 40vw, 92vw" /></div>
+      </div>
+      <ol>
+        {steps.map((s, i) => (
+          <li data-reveal style={`--d:${i * 0.06}s`}>
+            <span class="step-n display" aria-hidden="true">{s.n}</span>
+            <div><h3 class="display h-s">{s.title}</h3><p class="muted">{s.text}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec price">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow" data-reveal>Fiyat</p>
+        <h2 class="display h-l" data-reveal>Fiyatı üç şey belirler.</h2>
+        <p class="lede muted" data-reveal>Keşiften önce rakam vermeyiz; yanlış olur. Ama neye göre değiştiğini baştan söyleriz, teklifte de kalem kalem yazarız.</p>
+      </div>
+      <div class="price-grid">
+        <div data-reveal><div class="frame r32"><Pic name="w_timber" alt="Atölyede istiflenmiş meşe, ceviz ve dişbudak tahtalar" sizes="(min-width: 900px) 30vw, 92vw" /></div><h3 class="display h-s">Ağaç</h3><p class="muted">Ceviz meşeden, meşe dişbudaktan pahalıdır. Aynı iş üç ağaçta üç ayrı fiyata çıkar; teklifte üçünü de yazarız.</p></div>
+        <div data-reveal style="--d:.08s"><div class="frame r32"><Pic name="d_emirgan" alt="Konsolun açık kapağı ve içindeki raf" sizes="(min-width: 900px) 30vw, 92vw" /></div><h3 class="display h-s">Ölçü ve bölme</h3><p class="muted">Büyüdükçe artar ama asıl farkı kapak ve çekmece sayısı yapar. Açık raf en ekonomik olandır.</p></div>
+        <div data-reveal style="--d:.16s"><div class="frame r32"><Pic name="w_plane" alt="Usta meşe tahtanın kenarını el rendesiyle düzeltiyor" sizes="(min-width: 900px) 30vw, 92vw" /></div><h3 class="display h-s">Yerindeki iş</h3><p class="muted">Eğri duvar, eğimli tavan, dar merdiven. Yerinde alıştırma gerekiyorsa teklifte ayrı satırdır; sonradan çıkmaz.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec on-pine" id="talep">
+    <div class="wrap req">
+      <div class="req-head">
+        <p class="eyebrow">Ölçünüzü yazın</p>
+        <h2 class="display h-l">Ne yaptırmak istiyorsunuz?</h2>
+        <p class="muted">Bildiğiniz kadarını doldurun; mesajınız yanda hazırlanır. Bu form hiçbir yere kayıt yapmaz: mesajı WhatsApp’ta siz gönderirsiniz, yerin fotoğrafını da oradan eklersiniz.</p>
+        <div class="req-preview" aria-live="polite">
+          <p class="req-bubble" data-req-out></p>
+        </div>
+      </div>
+      <form class="req-form" data-req>
+        <fieldset><legend>Mobilya</legend><div class="chips">{kinds.map((k, i) => <label class="chip"><input type="radio" name="ne" value={k} checked={i === 0} /><span>{k}</span></label>)}</div></fieldset>
+        <div class="req-row">
+          <label class="field"><span>Yaklaşık ölçü</span><input class="input" name="olcu" placeholder="ör. 340 cm genişlik, tavana kadar" autocomplete="off" /></label>
+          <label class="field"><span>İlçe</span><input class="input" name="ilce" placeholder="ör. Kadıköy" autocomplete="address-level2" /></label>
+        </div>
+        <fieldset><legend>Ağaç</legend><div class="chips">{woods.map((w, i) => <label class="chip"><input type="radio" name="agac" value={w} checked={i === 0} /><span>{w}</span></label>)}</div></fieldset>
+        <label class="field"><span>Eklemek istediğiniz</span><textarea class="input" name="not" rows="3" placeholder="ör. alt sıra kapaklı olsun, priz var"></textarea></label>
+        <a class="btn btn-paper" href={waHref(hello)} data-wa data-wa-text={hello} data-req-cta><Wa /> Mesajı WhatsApp’ta açın</a>
+      </form>
+    </div>
+  </section>
+
+  <section class="sec qa">
+    <div class="wrap qa-grid">
+      <div class="sec-head"><p class="eyebrow" data-reveal>Sık sorulanlar</p><h2 class="display h-l" data-reveal>Sormadan önce.</h2></div>
+      <div data-reveal><Faq only={[1, 2, 3, 4, 5]} /></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .top { padding-top: clamp(40px, 6vw, 88px); display: grid; gap: 36px; }
+  .top-txt { display: grid; gap: 22px; justify-items: start; align-content: center; }
+  .top h1 { font-size: clamp(2.5rem, 6vw, 5.2rem); }
+  .top-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .top-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; margin-top: 10px; border-top: 1px solid var(--line); }
+  .top-facts li { display: grid; gap: 2px; padding: 16px 12px 0 0; }
+  .top-facts strong { font-family: var(--display); font-weight: 400; font-size: clamp(1.2rem, 2vw, 1.7rem); }
+  .top-facts span { color: var(--muted); font-size: .88rem; }
+  .top-img { aspect-ratio: 4 / 5; }
+  @media (min-width: 900px) { .top { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(40px, 6vw, 96px); } .top-img { max-height: 80svh; justify-self: end; width: 100%; } }
+
+  .jobs { display: grid; gap: clamp(48px, 7vw, 110px); }
+  .job { display: grid; gap: 20px; }
+  .job .frame { aspect-ratio: 4 / 3; }
+  .job-txt { display: grid; gap: 8px; align-content: center; justify-items: start; }
+  .job-place { font-weight: 600; display: inline-flex; align-items: center; gap: .6em; }
+  .job-place::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--kiln); }
+  .job-txt .muted { margin-top: 8px; max-width: 30em; }
+  @media (min-width: 900px) { .job { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(36px, 5vw, 88px); } .job.flip .frame { order: 2; } }
+
+  .how { display: grid; gap: 40px; }
+  .how-head { display: grid; gap: 22px; align-content: start; }
+  .how-img { margin-top: 16px; }
+  .how ol { display: grid; align-content: start; }
+  .how li { display: grid; grid-template-columns: 56px 1fr; gap: 8px; padding: 24px 0; border-top: 1px solid color-mix(in srgb, var(--paper) 18%, transparent); }
+  .how li:last-child { border-bottom: 1px solid color-mix(in srgb, var(--paper) 18%, transparent); }
+  .step-n { font-size: 2.1rem; line-height: 1; color: var(--kiln-l); }
+  .how li div { display: grid; gap: 6px; }
+  @media (min-width: 900px) { .how { grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: clamp(48px, 7vw, 120px); } }
+
+  .price-grid { display: grid; gap: 36px 28px; }
+  .price-grid > div { display: grid; gap: 12px; align-content: start; }
+  .price-grid h3 { margin-top: 8px; }
+  @media (min-width: 900px) { .price-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+  .req { display: grid; gap: 40px; }
+  .req-head { display: grid; gap: 18px; align-content: start; }
+  .req-preview { background: #ECE5DD; border-radius: 22px; padding: 20px 16px; display: grid; justify-items: end; margin-top: 12px; }
+  .req-bubble { background: #DCF8C6; color: #111; border-radius: 14px 4px 14px 14px; padding: 10px 14px; max-width: 94%; white-space: pre-line; line-height: 1.45; font-size: .98rem; box-shadow: 0 1px 1px rgba(0,0,0,.12); }
+  .req-form { display: grid; gap: 24px; align-content: start; }
+  .req-form fieldset { border: 0; padding: 0; margin: 0; }
+  .req-form legend, .req-form .field > span { font-size: .88rem; font-weight: 600; padding: 0; margin-bottom: 10px; color: color-mix(in srgb, var(--paper) 78%, transparent); }
+  .req-form .field > span { margin: 0; }
+  .req-row { display: grid; gap: 16px; }
+  .req-form .input { background: color-mix(in srgb, var(--paper) 8%, transparent); border-color: color-mix(in srgb, var(--paper) 30%, transparent); color: var(--paper); }
+  .req-form .input::placeholder { color: color-mix(in srgb, var(--paper) 50%, transparent); }
+  .req-form .input:focus { border-color: var(--paper); }
+  .req-form .btn { justify-self: start; }
+  @media (min-width: 900px) { .req { grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); gap: clamp(48px, 7vw, 120px); } .req-row { grid-template-columns: 1.4fr 1fr; } .req-head { position: sticky; top: calc(var(--header-h) + 32px); } }
+
+  @media (min-width: 900px) { .qa-grid { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1fr); gap: 64px; } }
+</style>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const form = document.querySelector<HTMLFormElement>('[data-req]');
+    const out = document.querySelector<HTMLElement>('[data-req-out]');
+    const cta = document.querySelector<HTMLAnchorElement>('[data-req-cta]');
+    if (!form || !out || !cta) return;
+    const val = (name: string) => ((form.elements.namedItem(name) as HTMLInputElement | RadioNodeList)?.value || '').trim();
+    const update = () => {
+      const lines = [`Merhaba, özel üretim için yazıyorum.`, `Mobilya: ${val('ne')}`];
+      if (val('olcu')) lines.push(`Ölçü: ${val('olcu')}`);
+      if (val('agac') && val('agac') !== 'Kararsızım') lines.push(`Ağaç: ${val('agac')}`);
+      if (val('ilce')) lines.push(`İlçe: ${val('ilce')}`);
+      if (val('not')) lines.push(`Not: ${val('not')}`);
+      lines.push('Yerin fotoğrafını birazdan gönderiyorum.');
+      const msg = lines.join('\n');
+      out.textContent = msg;
+      cta.dataset.waText = msg;
+      cta.href = cta.href.split('?')[0] + '?text=' + encodeURIComponent(msg);
+    };
+    form.addEventListener('input', update);
+    form.addEventListener('submit', (e) => e.preventDefault());
+    update();
+  });
+</script>

@@ -1,0 +1,13 @@
+---
+// The Kavela logo: two pieces of a K joined by a pin (the kavela), then the wordmark in Young Serif outlines.
+import raw from '../brand/logo.svg?raw';
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+// currentColor for the letterforms; the pin keeps its own colour through a CSS variable
+const svg = raw
+  .replace(/<title>.*?<\/title>/, '')
+  .replaceAll('fill="#1F1B17"', 'fill="currentColor"').replaceAll('stroke="#1F1B17"', 'stroke="currentColor"')
+  .replace('fill="#B4532A"', 'fill="var(--pin, #B4532A)"')
+  .replace('<svg ', `<svg class="${cls ?? ''}" `);
+---
+<Fragment set:html={svg} />

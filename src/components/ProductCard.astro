@@ -1,0 +1,17 @@
+---
+import Pic from './Pic.astro';
+import { url, tl } from '../data/site';
+import type { Product } from '../data/products';
+interface Props { product: Product; sizes?: string; delay?: number; eager?: boolean }
+const { product: p, sizes = '(min-width: 1180px) 19vw, (min-width: 760px) 31vw, 47vw', delay = 0, eager = false } = Astro.props;
+---
+<a class="pcard" href={url(`koleksiyon/${p.slug}/`)} data-reveal style={`--d:${delay}s`} data-group={p.group}>
+  <div class="frame">
+    <Pic name={p.images[0]} alt={p.alts[0]} sizes={sizes} widths={[360, 560, 800]} eager={eager} transition:name={`pimg-${p.slug}`} />
+    <span class="tag"><i></i>Mağazada</span>
+  </div>
+  <div>
+    <div class="pcard-top"><h3 class="pcard-name">{p.name}</h3><span class="pcard-price num">{tl(p.price)}</span></div>
+    <p class="pcard-kind">{p.kind} · {p.wood.toLocaleLowerCase('tr')}</p>
+  </div>
+</a>

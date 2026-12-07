@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import Pic from '../../components/Pic.astro';
+import { url } from '../../data/site';
+import { products, groups } from '../../data/products';
+---
+<Base title="Hazır koleksiyon" description="Kavela hazır koleksiyon: masif meşe ve cevizden 10 parça, fiyatlarıyla. İstanbul içinde 3 iş gününde teslim, kurulum dahil." current="koleksiyon/">
+  <section class="top wrap">
+    <p class="eyebrow">Hazır koleksiyon</p>
+    <h1 class="display h-xl">Mağazada duran<br />10 parça.</h1>
+    <p class="lede">Hepsi Hasanpaşa’daki atölyede yapıldı, hepsi mağazada. Fiyatlara KDV, İstanbul içi teslimat ve kurulum dahildir; beğendiğiniz 3 iş gününde evinizde olur.</p>
+    <div class="chips filter" role="group" aria-label="Koleksiyonu süz">
+      {groups.map((g, i) => (
+        <label class="chip"><input type="radio" name="grp" value={g.id} checked={i === 0} /><span>{g.label}</span></label>
+      ))}
+    </div>
+  </section>
+  <section class="wrap list">
+    <div class="pgrid" data-filter-grid>
+      {products.map((p, i) => <ProductCard product={p} delay={(i % 5) * 0.06} eager={i < 5} />)}
+    </div>
+  </section>
+  <section class="wrap cta-band">
+    <a class="band-card on-pine" href={url('ozel-uretim/')}>
+      <div class="band-txt">
+        <p class="eyebrow">Ölçü uymuyor mu?</p>
+        <h2 class="display h-l">Aynısını sizin ölçünüze yaparız.</h2>
+        <p class="muted">Koleksiyondaki her parça istediğiniz boyda, meşe, ceviz ya da dişbudak olarak da yapılır. Çizim ve fiyat 3 iş gününde, teslim 4-6 haftada.</p>
+        <span class="btn btn-paper">Özel üretim <span class="arrow" aria-hidden="true">→</span></span>
+      </div>
+      <div class="frame band-img"><Pic name="k_mese_300" alt="Kanlıca yemek masasının 300 cm uzunluğunda yapılmış hali" sizes="(min-width: 900px) 40vw, 92vw" /></div>
+    </a>
+  </section>
+</Base>
+
+<style>
+  .top { padding-top: clamp(48px, 7vw, 96px); display: grid; gap: 22px; }
+  .filter { margin-top: 14px; }
+  .list { padding-block: clamp(36px, 5vw, 64px) clamp(72px, 9vw, 130px); }
+  .pgrid :global(.pcard[hidden]) { display: none; }
+  .cta-band { padding-bottom: clamp(72px, 9vw, 130px); }
+  .band-card { display: grid; border-radius: 28px; overflow: hidden; }
+  .band-txt { padding: clamp(28px, 5vw, 72px); display: grid; gap: 18px; justify-items: start; align-content: center; }
+  .band-img { border-radius: 0; aspect-ratio: 4 / 3; }
+  .band-card :global(img) { transition: transform 1.2s var(--ease); }
+  .band-card:hover :global(img) { transform: scale(1.03); }
+  @media (min-width: 900px) { .band-card { grid-template-columns: 1.1fr 1fr; } .band-img { aspect-ratio: auto; min-height: 460px; } }
+</style>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const grid = document.querySelector('[data-filter-grid]');
+    if (!grid) return;
+    document.querySelectorAll<HTMLInputElement>('input[name="grp"]').forEach((input) => input.addEventListener('change', () => {
+      const apply = () => grid.querySelectorAll<HTMLElement>('.pcard').forEach((card) => {
+        card.hidden = input.value !== 'hepsi' && card.dataset.group !== input.value;
+        card.classList.add('is-in');
+      });
+      // @ts-ignore: view transitions where the browser has them
+      document.startViewTransition ? document.startViewTransition(apply) : apply();
+    }));
+  });
+</script>

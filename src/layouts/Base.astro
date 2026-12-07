@@ -1,0 +1,251 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import Wa from '../components/Wa.astro';
+import { site, nav, url, waHref } from '../data/site';
+
+interface Props { title?: string; description?: string; overHero?: boolean; ogImage?: string; current?: string }
+const { title, description = 'Kadıköy Hasanpaşa’da masif ağaçtan mobilya. Hazır koleksiyon 3 iş gününde teslim; ölçüye özel üretim 4-6 haftada.', overHero = false, ogImage, current = '' } = Astro.props;
+const fullTitle = title ? `${title} · Kavela` : 'Kavela · Mobilya atölyesi ve mağazası, Kadıköy';
+const hello = 'Merhaba, Kavela’ya web sitenizden yazıyorum.';
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="tr" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#F3EEE6" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="tr_TR" />
+    {ogImage && <meta property="og:image" content={new URL(ogImage, Astro.site).href} />}
+    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+    <link rel="preload" href={url('fonts/YoungSerif-Regular.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={url('fonts/InstrumentSans-Variable.woff2')} as="font" type="font/woff2" crossorigin />
+    <style is:inline set:html={`@font-face{font-family:'Young Serif';src:url('${url('fonts/YoungSerif-Regular.woff2')}') format('woff2');font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:'Instrument Sans';src:url('${url('fonts/InstrumentSans-Variable.woff2')}') format('woff2');font-weight:400 700;font-stretch:75% 100%;font-style:normal;font-display:swap}`}></style>
+    <script is:inline>document.documentElement.classList.remove('no-js');</script>
+    <ClientRouter />
+  </head>
+  <body>
+    <a class="skip" href="#icerik">İçeriğe geç</a>
+    <p class="band"><span>{site.band}</span> <a href={site.studio.url} class="band-by">{site.studio.name} yapımı <span aria-hidden="true">↗</span></a></p>
+
+    <header class="hdr" data-over={overHero ? 'true' : 'false'}>
+      <div class="hdr-in wrap">
+        <a class="hdr-logo" href={url()} aria-label="Kavela ana sayfa"><Logo /></a>
+        <nav class="hdr-nav" aria-label="Sayfalar">
+          {nav.map((item) => <a href={url(item.href)} aria-current={current === item.href ? 'page' : undefined}>{item.label}</a>)}
+        </nav>
+        <div class="hdr-cta">
+          <a class="btn btn-s btn-ink hdr-wa" href={waHref(hello)} data-wa data-wa-text={hello}><Wa /> Ölçünüzü yazın</a>
+          <button class="hdr-menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menüyü aç"><i></i><i></i></button>
+        </div>
+      </div>
+    </header>
+
+    <div class="menu" id="menu" hidden>
+      <nav aria-label="Menü">
+        <a href={url()}>Ana sayfa</a>
+        {nav.map((item) => <a href={url(item.href)}>{item.label}</a>)}
+      </nav>
+      <div class="menu-foot">
+        <p>{site.address}</p>
+        <p>{site.hoursShort}</p>
+        <a class="btn btn-paper" href={waHref(hello)} data-wa data-wa-text={hello}><Wa /> WhatsApp’tan yazın</a>
+      </div>
+    </div>
+
+    <main id="icerik"><slot /></main>
+
+    <footer class="ftr on-dark">
+      <div class="wrap">
+        <div class="ftr-top">
+          <p class="display h-l">Ölçünüzü yazın,<br />çizimi 3 iş gününde gelsin.</p>
+          <div class="ftr-actions">
+            <a class="btn btn-paper" href={waHref(hello)} data-wa data-wa-text={hello}><Wa /> WhatsApp’tan yazın</a>
+            <a class="btn btn-line" href={url('atolye/#magaza')}>Mağazaya gelin</a>
+          </div>
+        </div>
+        <div class="ftr-cols">
+          <div>
+            <h2>Mağaza ve atölye</h2>
+            <p>Rende Sokağı No: 12<br />Hasanpaşa, Kadıköy / İstanbul</p>
+            <p>{site.hours}<br />{site.closed}</p>
+          </div>
+          <div>
+            <h2>İletişim</h2>
+            <p><a class="link" href={waHref(hello)} data-wa data-wa-text={hello}>WhatsApp: {site.whatsapp}</a><br /><a class="link" href={site.phoneHref} data-concept-tel>Telefon: {site.phone}</a></p>
+          </div>
+          <div>
+            <h2>Sayfalar</h2>
+            <p>{nav.map((item) => <><a class="link" href={url(item.href)}>{item.label}</a><br /></>)}</p>
+          </div>
+          <div>
+            <h2>Söz</h2>
+            <p>Hazır koleksiyon 3 iş gününde teslim.<br />Özel üretim 4-6 haftada teslim.<br />Bütün mobilyalar 5 yıl garantili.</p>
+          </div>
+        </div>
+        <div class="ftr-mark" aria-hidden="true"><Logo /></div>
+        <div class="ftr-base">
+          <p>© {year} Kavela. {site.band}</p>
+          <p>Site, filmler ve reklamlar: <a class="link" href={site.studio.url}>{site.studio.name}</a>. Görseller temsilidir.</p>
+        </div>
+      </div>
+    </footer>
+
+    <div class="dock" data-dock>
+      <a class="btn btn-ink" href={waHref(hello)} data-wa data-wa-text={hello}><Wa /> WhatsApp’tan yazın</a>
+      <a class="btn btn-paper dock-2" href={url('atolye/#magaza')}>Mağaza</a>
+    </div>
+
+    <dialog class="wa" id="wa-dialog" aria-labelledby="wa-title">
+      <form method="dialog" class="wa-box">
+        <header>
+          <span class="wa-avatar" aria-hidden="true"><img src={url('favicon.svg')} alt="" width="40" height="40" /></span>
+          <div><strong id="wa-title">Kavela</strong><small>{site.whatsapp}</small></div>
+          <button class="wa-x" aria-label="Kapat" value="close">×</button>
+        </header>
+        <div class="wa-chat">
+          <p class="wa-bubble" data-wa-out></p>
+        </div>
+        <p class="wa-note"><strong>Bu site bir konsept çalışmadır.</strong> Kavela gerçek bir işletme değildir, bu numara kimseye ait değildir. Gerçek bir işletmenin sitesinde bu düğme WhatsApp’ı açar ve yukarıdaki mesaj hazır yazılı gelir.</p>
+        <div class="wa-actions">
+          <button class="btn btn-ink" value="close">Anladım</button>
+          <a class="btn btn-line" href={site.studio.url}>Bu siteyi kim yaptı?</a>
+        </div>
+      </form>
+    </dialog>
+
+    <style is:global>
+      .skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 999px; transition: top .2s; }
+      .skip:focus { top: 8px; }
+      .band { background: var(--ink); color: color-mix(in srgb, var(--paper) 86%, transparent); font-size: .8rem; line-height: 1.3; padding: 8px var(--pad); display: flex; gap: 6px 18px; justify-content: space-between; flex-wrap: wrap; position: relative; z-index: 41; }
+      .band-by { color: var(--paper); font-weight: 600; white-space: nowrap; }
+      .band-by:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+      .hdr { position: sticky; top: 0; z-index: 40; height: var(--header-h); background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(14px) saturate(1.2); box-shadow: 0 1px 0 color-mix(in srgb, var(--line) 80%, transparent); transition: background-color .35s, color .35s, box-shadow .35s; }
+      .hdr[data-over='true']:not(.is-solid) { background: transparent; backdrop-filter: none; box-shadow: none; color: var(--paper); --pin: var(--kiln-l); }
+      .hdr[data-over='true']:not(.is-solid) .hdr-wa { background: var(--paper); color: var(--ink); }
+      .hdr-in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+      .hdr-logo { display: inline-flex; align-items: center; height: 100%; }
+      .hdr-logo svg { height: 30px; width: auto; display: block; }
+      .hdr-nav { display: none; gap: clamp(20px, 3vw, 44px); font-weight: 500; font-size: 1rem; }
+      .hdr-nav a { position: relative; padding: 8px 0; }
+      .hdr-nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 2px; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
+      .hdr-nav a:hover::after, .hdr-nav a[aria-current='page']::after { transform: scaleX(1); }
+      .hdr-cta { display: flex; align-items: center; gap: 10px; }
+      .hdr-wa { display: none; }
+      .hdr-menu { width: 44px; height: 44px; border-radius: 50%; display: grid; place-content: center; gap: 6px; box-shadow: inset 0 0 0 1.5px currentColor; }
+      .hdr-menu i { display: block; width: 18px; height: 1.5px; background: currentColor; transition: transform .3s var(--ease); }
+      .hdr-menu[aria-expanded='true'] i:first-child { transform: translateY(3.75px) rotate(45deg); }
+      .hdr-menu[aria-expanded='true'] i:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+      @media (min-width: 900px) { .hdr-nav { display: flex; } .hdr-wa { display: inline-flex; } .hdr-menu { display: none; } :root { --header-h: 76px; } .hdr-logo svg { height: 34px; } }
+
+      .menu { position: fixed; inset: 0; z-index: 39; background: var(--ink); color: var(--paper); padding: calc(var(--header-h) + 64px) var(--pad) calc(28px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; justify-content: space-between; overflow: auto; }
+      .menu[hidden] { display: none; }
+      .menu nav { display: grid; gap: 6px; }
+      .menu nav a { font-family: var(--display); font-size: clamp(2.2rem, 10vw, 3.4rem); line-height: 1.15; }
+      .menu-foot { display: grid; gap: 6px; color: color-mix(in srgb, var(--paper) 72%, transparent); }
+      .menu-foot .btn { margin-top: 14px; justify-self: start; }
+      body.menu-open { overflow: hidden; }
+      body.menu-open .hdr { background: var(--ink) !important; color: var(--paper) !important; box-shadow: none; backdrop-filter: none; --pin: var(--kiln-l); }
+
+      .ftr { padding: clamp(72px, 9vw, 130px) 0 calc(28px + env(safe-area-inset-bottom)); overflow: hidden; }
+      .ftr-top { display: grid; gap: 32px; align-items: end; padding-bottom: clamp(48px, 6vw, 84px); border-bottom: 1px solid color-mix(in srgb, var(--paper) 18%, transparent); }
+      .ftr-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+      @media (min-width: 900px) { .ftr-top { grid-template-columns: 1fr auto; } }
+      .ftr-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; padding-block: clamp(40px, 5vw, 64px); font-size: .97rem; color: color-mix(in srgb, var(--paper) 78%, transparent); }
+      .ftr-cols h2 { font-size: .86rem; font-weight: 600; color: var(--paper); margin-bottom: 12px; }
+      .ftr-cols p + p { margin-top: 10px; }
+      @media (min-width: 900px) { .ftr-cols { grid-template-columns: 1.3fr 1.2fr .8fr 1.2fr; } }
+      .ftr-mark { --pin: var(--kiln-l); margin-block: clamp(8px, 2vw, 24px) clamp(28px, 4vw, 48px); }
+      .ftr-mark svg { width: 100%; height: auto; display: block; }
+      .ftr-base { display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between; font-size: .84rem; color: color-mix(in srgb, var(--paper) 62%, transparent); padding-bottom: 72px; }
+      @media (min-width: 900px) { .ftr-base { padding-bottom: 0; } }
+
+      .dock { position: fixed; z-index: 30; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); display: flex; gap: 8px; transform: translateY(140%); transition: transform .5s var(--ease); }
+      .dock.is-on { transform: none; }
+      .dock .btn { flex: 1; box-shadow: 0 10px 30px rgba(31,27,23,.28); }
+      .dock .dock-2 { flex: 0 0 auto; }
+      @media (min-width: 900px) { .dock { display: none; } }
+
+      .wa { border: 0; padding: 0; background: transparent; max-width: min(460px, calc(100vw - 24px)); width: 100%; color: var(--ink); }
+      .wa::backdrop { background: rgba(20, 17, 14, .62); backdrop-filter: blur(4px); }
+      .wa[open] { animation: wa-in .45s var(--ease); }
+      @keyframes wa-in { from { transform: translateY(24px) scale(.98); opacity: 0; } }
+      .wa-box { background: var(--card); border-radius: 24px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+      .wa-box header { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: #075E54; color: #fff; }
+      .wa-avatar img { border-radius: 50%; display: block; }
+      .wa-box header div { display: grid; line-height: 1.25; flex: 1; }
+      .wa-box header small { opacity: .8; font-size: .8rem; }
+      .wa-x { width: 40px; height: 40px; font-size: 1.6rem; line-height: 1; color: #fff; border-radius: 50%; }
+      .wa-chat { background: #ECE5DD; padding: 20px 16px; display: grid; justify-items: end; }
+      .wa-bubble { background: #DCF8C6; border-radius: 14px 4px 14px 14px; padding: 10px 14px; max-width: 92%; font-size: .98rem; line-height: 1.45; white-space: pre-line; box-shadow: 0 1px 1px rgba(0,0,0,.12); color: #111; }
+      .wa-note { padding: 18px 20px 4px; font-size: .92rem; color: var(--muted); }
+      .wa-note strong { color: var(--ink); }
+      .wa-actions { display: flex; flex-wrap: wrap; gap: 10px; padding: 16px 20px 20px; }
+    </style>
+
+    <script>
+      // Runs on every page view (ClientRouter swaps the document without a full reload).
+      const setup = () => {
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce) document.querySelectorAll('video[autoplay]').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
+        // reveal
+        const seen = new IntersectionObserver((entries) => {
+          for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); seen.unobserve(e.target); }
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+        document.querySelectorAll('[data-reveal],[data-reveal-img]').forEach((el) => reduce ? el.classList.add('is-in') : seen.observe(el));
+
+        // header over hero + dock
+        const hdr = document.querySelector<HTMLElement>('.hdr');
+        const dock = document.querySelector<HTMLElement>('[data-dock]');
+        const onScroll = () => {
+          const y = scrollY;
+          hdr?.classList.toggle('is-solid', y > innerHeight * 0.72);
+          dock?.classList.toggle('is-on', y > innerHeight * 0.6 && y + innerHeight < document.documentElement.scrollHeight - 260);
+        };
+        onScroll();
+        addEventListener('scroll', onScroll, { passive: true });
+        document.addEventListener('astro:before-swap', () => removeEventListener('scroll', onScroll), { once: true });
+
+        // menu
+        const menu = document.getElementById('menu');
+        const btn = document.querySelector<HTMLButtonElement>('.hdr-menu');
+        const toggle = (open: boolean) => {
+          if (!menu || !btn) return;
+          menu.hidden = !open; btn.setAttribute('aria-expanded', String(open));
+          btn.setAttribute('aria-label', open ? 'Menüyü kapat' : 'Menüyü aç');
+          document.body.classList.toggle('menu-open', open);
+        };
+        btn?.addEventListener('click', () => toggle(btn.getAttribute('aria-expanded') !== 'true'));
+        menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => toggle(false)));
+        addEventListener('keydown', (e) => { if (e.key === 'Escape') toggle(false); });
+      };
+      // WhatsApp: on this concept site the number is nobody's, so the click shows the message that would be sent.
+      // Bound once on the document; the dialog is looked up at click time because pages are swapped in place.
+      document.addEventListener('click', (e) => {
+        const target = e.target as HTMLElement;
+        const dialog = document.getElementById('wa-dialog') as HTMLDialogElement | null;
+        if (!dialog) return;
+        if (target === dialog) { dialog.close(); return; }
+        const a = target.closest<HTMLAnchorElement>('a[data-wa], a[data-concept-tel]');
+        const out = dialog.querySelector<HTMLElement>('[data-wa-out]');
+        if (!a || !out) return;
+        e.preventDefault();
+        document.body.classList.remove('menu-open');
+        const menu = document.getElementById('menu'); if (menu) menu.hidden = true;
+        document.querySelector('.hdr-menu')?.setAttribute('aria-expanded', 'false');
+        out.textContent = a.hasAttribute('data-wa') ? (a.dataset.waText || 'Merhaba') : 'Arama: ' + (a.textContent || '').replace('Telefon: ', '');
+        if (!dialog.open) dialog.showModal();
+      });
+      document.addEventListener('astro:page-load', setup);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "Kavela",
+  "role": { "tr": "Konsept çalışma · web sitesi, Reels, reklam seti", "en": "Concept work · website, Reels, ad set" },
+  "detail": {
+    "tr": "İstanbul'da uydurma bir mobilya atölyesi ve mağazası için baştan sona kurulan marka: isim, logo, fiyatlı hazır koleksiyon, boyu ve ağacı seçilen masa, özel üretim için ölçü formu ve WhatsApp'ta hazır gelen mesaj.",
+    "en": "A brand built end to end for an invented furniture workshop and shop in Istanbul: name, logo, a priced ready-made collection, a table whose length and wood you choose, a made-to-measure request form, and a message that arrives ready in WhatsApp."
+  },
+  "shot": "showcase/shot.webp",
+  "logo": "showcase/logo.svg",
+  "plate": "light"
+}

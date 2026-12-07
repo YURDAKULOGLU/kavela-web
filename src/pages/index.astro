@@ -1,0 +1,307 @@
+---
+import { getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import Wa from '../components/Wa.astro';
+import ProductCard from '../components/ProductCard.astro';
+import SizePicker from '../components/SizePicker.astro';
+import Faq from '../components/Faq.astro';
+import { img } from '../lib_img';
+import { site, url, tl, waHref } from '../data/site';
+import { products } from '../data/products';
+import { works, steps } from '../data/works';
+
+const wide = await getImage({ src: img('r_kanlica_hero'), widths: [1200, 1600, 2000], format: 'webp', quality: 74 });
+const tall = await getImage({ src: img('r_kanlica_mobile'), widths: [600, 900, 1125], format: 'webp', quality: 72 });
+const hello = 'Merhaba, bir mobilya için ölçü göndermek istiyorum.';
+const hasVideo = true;
+---
+<Base overHero>
+  <section class="hero on-dark">
+    <picture class="hero-media">
+      <source media="(max-width: 760px)" srcset={tall.srcSet.attribute} sizes="100vw" />
+      <img src={wide.src} srcset={wide.srcSet.attribute} sizes="100vw" width={wide.attributes.width} height={wide.attributes.height}
+        alt="Yüksek tavanlı bir evin yemek köşesinde Kanlıca meşe yemek masası ve Çengelköy sandalyeler; duvarda yaprak gölgeleri" fetchpriority="high" decoding="sync" />
+    </picture>
+    <div class="hero-in wrap">
+      <p class="hero-kicker" data-hero="1">Kadıköy, Hasanpaşa · 1994’ten beri</p>
+      <h1 class="display h-xl" data-hero="2">Hazırı mağazada,<br />ölçüye özeli atölyede.</h1>
+      <p class="lede" data-hero="3">Masif ağaçtan mobilya yapıyoruz. Beğendiğiniz parça 3 iş gününde evinizde; sığmıyorsa aynısını sizin ölçünüze göre yaparız.</p>
+      <div class="hero-actions" data-hero="4">
+        <a class="btn btn-paper" href={url('koleksiyon/')}>Koleksiyonu görün <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-line" href={waHref(hello)} data-wa data-wa-text={hello}><Wa /> Ölçünüzü yazın</a>
+      </div>
+    </div>
+    <a class="hero-tag" href={url('koleksiyon/kanlica-yemek-masasi/')} data-hero="5">
+      <span>Fotoğraftaki masa</span>
+      <strong>Kanlıca · <span class="num">{tl(68500)}</span> <span class="arrow" aria-hidden="true">→</span></strong>
+    </a>
+  </section>
+
+  <section class="facts" aria-label="Kısaca">
+    <ul class="wrap">
+      <li><strong>3 iş günü</strong><span>Hazır koleksiyonda teslim</span></li>
+      <li><strong>4-6 hafta</strong><span>Özel üretimde teslim</span></li>
+      <li><strong>5 yıl</strong><span>Bütün mobilyalarda garanti</span></li>
+      <li><strong>Fiyata dahil</strong><span>KDV, teslimat, kurulum</span></li>
+    </ul>
+  </section>
+
+  <section class="sec doors">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow" data-reveal>İki yol</p>
+        <h2 class="display h-l" data-reveal>Mağazadan alın,<br />ya da ölçünüzü söyleyin.</h2>
+      </div>
+      <div class="doors-grid">
+        <a class="door" href={url('koleksiyon/')}>
+          <div class="frame" data-reveal-img><Pic name="s_inside" alt="Kavela mağazası: önde masa, konsol ve kitaplık, arkada camın ardında atölye" sizes="(min-width: 900px) 46vw, 92vw" /></div>
+          <div class="door-txt" data-reveal>
+            <h3 class="display h-m">Hazır koleksiyon</h3>
+            <p>10 parça mağazada duruyor: oturun, çekmecesini açın. Fiyatı üstünde yazar; beğendiğiniz 3 iş gününde evinizde olur.</p>
+            <span class="btn btn-s btn-line">Koleksiyon <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+        <a class="door door-2" href={url('ozel-uretim/')}>
+          <div class="frame" data-reveal-img style="--d:.12s"><Pic name="w_drawing" alt="Tezgâhta ölçülü bir kitaplık çizimi, katlanır metre ve üç ağaç örneği" sizes="(min-width: 900px) 46vw, 92vw" /></div>
+          <div class="door-txt" data-reveal style="--d:.12s">
+            <h3 class="display h-m">Özel üretim</h3>
+            <p>Nişe, cumbaya, merdiven altına, duvardan duvara. Ölçünüzü yazın; çizim ve fiyat 3 iş gününde gelsin, 4-6 haftada kuralım.</p>
+            <span class="btn btn-s btn-line">Özel üretim <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec coll" id="koleksiyon">
+    <div class="wrap">
+      <div class="sec-head row">
+        <div>
+          <p class="eyebrow" data-reveal>Hazır koleksiyon</p>
+          <h2 class="display h-l" data-reveal>Hepsi mağazada,<br />hepsinin fiyatı belli.</h2>
+        </div>
+        <a class="btn btn-line" href={url('koleksiyon/')} data-reveal>Tüm koleksiyon <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <div class="pgrid">
+        {products.map((p, i) => <ProductCard product={p} delay={(i % 5) * 0.06} />)}
+      </div>
+      <p class="coll-note muted" data-reveal>Fiyatlara KDV, İstanbul içi teslimat ve kurulum dahildir.</p>
+    </div>
+  </section>
+
+  <section class="sec on-pine size" id="olcu">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow" data-reveal>Aynı masa, sizin ölçünüzde</p>
+        <h2 class="display h-l" data-reveal>180 uzun mu geldi?<br />140 yapalım.</h2>
+        <p class="lede muted" data-reveal>Koleksiyondaki her parça ölçünüze ve seçtiğiniz ağaca göre de yapılır. Kanlıca masayı deneyin: boyu ve ağacı seçin, fotoğraf değişsin.</p>
+      </div>
+      <SizePicker />
+    </div>
+  </section>
+
+  <section class="sec works" id="isler">
+    <div class="wrap">
+      <div class="sec-head row">
+        <div>
+          <p class="eyebrow" data-reveal>Özel üretim</p>
+          <h2 class="display h-l" data-reveal>Hazır mobilyanın<br />girmediği yerler.</h2>
+        </div>
+        <p class="lede muted" data-reveal>Eğimli tavan, eğri duvar, cumba, merdiven altı. Yerinde ölçeriz, çizeriz, onayınızdan sonra üretiriz.</p>
+      </div>
+      <div class="works-grid">
+        {works.map((w, i) => (
+          <figure class={`work work-${i + 1}`}>
+            <div class="frame" data-reveal-img style={`--d:${(i % 2) * 0.1}s`}><Pic name={w.image} alt={w.alt} sizes="(min-width: 900px) 44vw, 92vw" /></div>
+            <figcaption data-reveal>
+              <h3 class="display h-s">{w.place} · {w.title}</h3>
+              <p class="muted">{w.meta} · {w.weeks}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <div class="works-cta" data-reveal>
+        <a class="btn btn-ink" href={url('ozel-uretim/')}>Özel üretim nasıl işliyor? <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec on-dark steps">
+    <div class="wrap steps-grid">
+      <div class="steps-media">
+        <div class="frame r45" data-reveal-img>
+          {hasVideo
+            ? <video src={url('video/atolye.mp4')} poster={url('video/atolye.jpg')} muted loop playsinline autoplay preload="metadata" aria-label="Atölyede kavela çakılıyor"></video>
+            : <Pic name="w_dowel_hands" alt="Usta, meşe ayak birleşimine ceviz kavelayı ahşap tokmakla çakıyor" sizes="(min-width: 900px) 40vw, 92vw" />}
+        </div>
+      </div>
+      <div class="steps-body">
+        <p class="eyebrow" data-reveal>Özel üretim, dört adım</p>
+        <h2 class="display h-l" data-reveal>Çizimi siz onaylamadan üretime başlanmaz.</h2>
+        <ol>
+          {steps.map((s, i) => (
+            <li data-reveal style={`--d:${i * 0.06}s`}>
+              <span class="step-n display" aria-hidden="true">{s.n}</span>
+              <div><h3 class="display h-s">{s.title}</h3><p class="muted">{s.text}</p></div>
+            </li>
+          ))}
+        </ol>
+        <a class="btn btn-paper" href={waHref(hello)} data-wa data-wa-text={hello} data-reveal><Wa /> Ölçünüzü yazın</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sign">
+    <div class="wrap sign-grid">
+      <div class="sign-txt">
+        <p class="eyebrow" data-reveal>Adımız, imzamız</p>
+        <h2 class="display h-l" data-reveal>Kavela: iki ahşabı birbirine bağlayan ahşap pim.</h2>
+        <p class="lede" data-reveal>Mobilyalarımızı kavela ve zıvanayla birleştiririz. Kavelanın başını saklamayız: meşenin üstünde ceviz, cevizin üstünde meşe olarak görünür. Bir mobilyada bu iki küçük yuvarlağı görüyorsanız, bizim atölyeden çıkmıştır.</p>
+        <ul class="sign-list" data-reveal>
+          <li><strong>Üç ağaç</strong><span>Meşe, ceviz, dişbudak. Hepsi masif.</span></li>
+          <li><strong>Doğal yağ</strong><span>Yıllar sonra zımparalanır, yeniden yağlanır.</span></li>
+          <li><strong>5 yıl garanti</strong><span>Birleşim, çekmece, kapak, çatlama.</span></li>
+        </ul>
+        <a class="link" href={url('atolye/')} data-reveal>Atölyeyi görün →</a>
+      </div>
+      <div class="sign-media">
+        <div class="frame r11 sign-a" data-reveal-img><Pic name="m_dowel_macro" alt="Meşe masa tablasının köşesinde iki ceviz kavela başı" sizes="(min-width: 900px) 38vw, 92vw" /></div>
+        <div class="frame r32 sign-b" data-reveal-img style="--d:.15s"><Pic name="m_samples" alt="Yan yana üç ağaç örneği: meşe, ceviz, dişbudak" sizes="(min-width: 900px) 26vw, 60vw" /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec shop" id="magaza">
+    <div class="wrap shop-grid">
+      <div class="frame shop-media" data-reveal-img><Pic name="s_front" alt="Kavela mağazasının sokaktan görünüşü, vitrinde meşe masa ve sandalye" sizes="(min-width: 900px) 56vw, 92vw" /></div>
+      <div class="shop-txt">
+        <p class="eyebrow" data-reveal>Mağaza ve atölye</p>
+        <h2 class="display h-l" data-reveal>Gelin, masanın yapıldığı yeri görün.</h2>
+        <p class="lede" data-reveal>Mağaza önde, atölye arkada; arada bir cam var. Koleksiyonun hepsi burada duruyor, ağaç örnekleri de.</p>
+        <dl data-reveal>
+          <div><dt>Adres</dt><dd>Rende Sokağı No: 12<br />Hasanpaşa, Kadıköy / İstanbul</dd></div>
+          <div><dt>Saatler</dt><dd>{site.hours}<br />{site.closed}</dd></div>
+        </dl>
+        <div class="shop-actions" data-reveal>
+          <a class="btn btn-ink" href={waHref('Merhaba, mağazaya gelmek istiyorum. Uygun olduğunuz bir gün ve saat yazar mısınız?')} data-wa data-wa-text="Merhaba, mağazaya gelmek istiyorum. Uygun olduğunuz bir gün ve saat yazar mısınız?"><Wa /> Geleceğinizi yazın</a>
+          <a class="btn btn-line" href={url('atolye/')}>Atölye ve mağaza</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec qa">
+    <div class="wrap qa-grid">
+      <div class="sec-head">
+        <p class="eyebrow" data-reveal>Sık sorulanlar</p>
+        <h2 class="display h-l" data-reveal>Sormadan önce.</h2>
+      </div>
+      <div data-reveal><Faq /></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { margin-top: calc(-1 * var(--header-h)); min-height: min(100svh, 1100px); display: grid; align-items: end; overflow: hidden; isolation: isolate; }
+  .hero-media { position: absolute; inset: 0; z-index: -1; }
+  .hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; animation: hero-zoom 2.4s var(--ease) both; }
+  @keyframes hero-zoom { from { transform: scale(1.08); } }
+  .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(20,16,12,.46) 0%, rgba(20,16,12,0) 24%), linear-gradient(78deg, rgba(20,16,12,.82) 0%, rgba(20,16,12,.55) 34%, rgba(20,16,12,0) 62%), linear-gradient(0deg, rgba(20,16,12,.5) 0%, rgba(20,16,12,0) 40%); }
+  .hero-in { padding-top: calc(var(--header-h) + 40px); padding-bottom: clamp(96px, 12vh, 140px); display: grid; gap: 22px; justify-items: start; }
+  .hero-kicker { font-weight: 600; font-size: .95rem; display: inline-flex; align-items: center; gap: .7em; }
+  .hero-kicker::before { content: ''; width: 22px; height: 7px; border-radius: 4px; background: var(--kiln-l); }
+  .hero h1 { max-width: 11em; text-shadow: 0 2px 30px rgba(0,0,0,.25); }
+  .hero .lede { max-width: 31em; color: color-mix(in srgb, var(--paper) 92%, transparent); }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+  .hero-tag { position: absolute; right: var(--pad); bottom: 28px; display: grid; gap: 2px; padding: 12px 18px; border-radius: 16px; background: color-mix(in srgb, var(--paper) 92%, transparent); color: var(--ink); backdrop-filter: blur(10px); font-size: .86rem; line-height: 1.3; }
+  .hero-tag span:first-child { color: var(--muted); }
+  .hero-tag strong { font-size: 1rem; }
+  @media (max-width: 760px) {
+    .hero { min-height: calc(100svh - 44px); }
+    .hero-media img { object-position: 50% 50%; }
+    .hero::after { background: linear-gradient(180deg, rgba(20,16,12,.5) 0%, rgba(20,16,12,.15) 30%, rgba(20,16,12,.2) 46%, rgba(20,16,12,.86) 82%); }
+    .hero-in { padding-bottom: 104px; }
+    .hero-tag { left: var(--pad); right: auto; bottom: 22px; grid-auto-flow: column; gap: 10px; align-items: baseline; padding: 10px 14px; }
+  }
+  [data-hero] { animation: hero-up 1s var(--ease) both; animation-delay: calc(.12s * var(--i, 1) + .15s); }
+  [data-hero='1'] { --i: 1; } [data-hero='2'] { --i: 2; } [data-hero='3'] { --i: 3; } [data-hero='4'] { --i: 4; } [data-hero='5'] { --i: 6; }
+  @keyframes hero-up { from { transform: translateY(28px); opacity: 0; } 1% { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { [data-hero], .hero-media img { animation: none; } }
+
+  .facts { border-bottom: 1px solid var(--line); }
+  .facts ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .facts li { padding: 22px 0; display: grid; gap: 2px; }
+  .facts li:nth-child(odd) { padding-right: 16px; }
+  .facts li:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  .facts strong { font-family: var(--display); font-weight: 400; font-size: clamp(1.3rem, 2.2vw, 1.9rem); line-height: 1.1; }
+  .facts span { color: var(--muted); font-size: .92rem; }
+  @media (min-width: 900px) { .facts ul { grid-template-columns: repeat(4, minmax(0, 1fr)); } .facts li { padding: 30px 0; } .facts li:nth-child(n + 3) { border-top: 0; } .facts li + li { padding-left: 28px; border-left: 1px solid var(--line); } }
+
+  .sec-head.row { align-items: end; }
+  @media (min-width: 900px) { .sec-head.row { grid-template-columns: 1fr auto; gap: 48px; } .sec-head.row .lede { max-width: 26em; } }
+
+  .doors-grid { display: grid; gap: 40px 28px; }
+  .door { display: grid; gap: 22px; }
+  .door .frame { aspect-ratio: 4 / 3; }
+  .door .frame :global(img) { transition: transform 1.2s var(--ease); }
+  .door:hover .frame :global(img) { transform: scale(1.03); }
+  .door-txt { display: grid; gap: 12px; justify-items: start; max-width: 34em; }
+  .door-txt p { color: var(--muted); }
+  .door-txt .btn { margin-top: 6px; }
+  .door:hover .btn-line { background: var(--ink); color: var(--paper); box-shadow: inset 0 0 0 1.5px var(--ink); }
+  @media (min-width: 900px) { .doors-grid { grid-template-columns: 1fr 1fr; } .door-2 { margin-top: 96px; } .door .frame { aspect-ratio: 5 / 4; } }
+
+  .coll { padding-top: 0; }
+  .coll-note { margin-top: 36px; font-size: .92rem; }
+
+  .works-grid { display: grid; gap: 44px 28px; }
+  .work { display: grid; gap: 16px; }
+  .work .frame { aspect-ratio: 4 / 5; }
+  .work-2 .frame, .work-3 .frame, .work-6 .frame { aspect-ratio: 3 / 2; }
+  .work figcaption { display: grid; gap: 4px; }
+  @media (min-width: 900px) {
+    .works-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 72px 32px; align-items: start; }
+    .work-1 { grid-column: 1 / span 5; }
+    .work-2 { grid-column: 7 / span 6; margin-top: 120px; }
+    .work-3 { grid-column: 1 / span 7; }
+    .work-4 { grid-column: 9 / span 4; margin-top: -80px; }
+    .work-5 { grid-column: 2 / span 4; }
+    .work-6 { grid-column: 7 / span 6; margin-top: 90px; }
+  }
+  .works-cta { margin-top: clamp(40px, 5vw, 72px); display: flex; justify-content: center; }
+
+  .steps-grid { display: grid; gap: 44px; }
+  .steps-body { display: grid; gap: 22px; justify-items: start; align-content: start; }
+  .steps ol { display: grid; width: 100%; margin-block: 14px 10px; }
+  .steps li { display: grid; grid-template-columns: 56px 1fr; gap: 8px; padding: 22px 0; border-top: 1px solid color-mix(in srgb, var(--paper) 18%, transparent); }
+  .steps li:last-child { border-bottom: 1px solid color-mix(in srgb, var(--paper) 18%, transparent); }
+  .step-n { font-size: 2.1rem; line-height: 1; color: var(--kiln-l); }
+  .steps li div { display: grid; gap: 6px; }
+  @media (min-width: 900px) { .steps-grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: clamp(48px, 7vw, 120px); } .steps-media { position: sticky; top: calc(var(--header-h) + 32px); align-self: start; } }
+
+  .sign-grid { display: grid; gap: 48px; }
+  .sign-txt { display: grid; gap: 22px; justify-items: start; align-content: start; }
+  .sign-list { display: grid; gap: 0; width: 100%; margin-top: 8px; }
+  .sign-list li { display: grid; grid-template-columns: 9.5em 1fr; gap: 12px; padding: 16px 0; border-top: 1px solid var(--line); }
+  .sign-list li:last-child { border-bottom: 1px solid var(--line); }
+  .sign-list span { color: var(--muted); }
+  .sign-media { position: relative; display: grid; }
+  .sign-b { width: 62%; justify-self: end; margin-top: -18%; box-shadow: 0 0 0 10px var(--paper); }
+  .sign-a { width: 86%; }
+  @media (min-width: 900px) { .sign-grid { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: clamp(48px, 7vw, 120px); align-items: center; } }
+
+  .shop { padding-top: 0; }
+  .shop-grid { display: grid; gap: 40px; }
+  .shop-media { aspect-ratio: 3 / 2; }
+  .shop-txt { display: grid; gap: 22px; justify-items: start; align-content: center; }
+  .shop dl { display: grid; gap: 0; width: 100%; }
+  .shop dl div { display: grid; grid-template-columns: 6em 1fr; gap: 12px; padding: 16px 0; border-top: 1px solid var(--line); }
+  .shop dl div:last-child { border-bottom: 1px solid var(--line); }
+  .shop dt { font-weight: 600; }
+  .shop-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  @media (min-width: 900px) { .shop-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(48px, 6vw, 100px); } .shop-media { aspect-ratio: 4 / 3.4; } }
+
+  .qa { padding-top: 0; }
+  @media (min-width: 900px) { .qa-grid { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1fr); gap: 64px; align-items: start; } }
+</style>

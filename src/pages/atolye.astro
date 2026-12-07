@@ -1,0 +1,131 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import Wa from '../components/Wa.astro';
+import { site, url, waHref } from '../data/site';
+const visit = 'Merhaba, mağazaya gelmek istiyorum. Uygun olduğunuz bir gün ve saat yazar mısınız?';
+const making = [
+  { img: 'w_timber', alt: 'Atölyede aralıklı istiflenmiş meşe, ceviz ve dişbudak tahtalar', title: 'Tahta seçilir', text: 'Tahtalar atölyede aralıklı istifte bekler, evinizin kuruluğuna alışır. Bir tablanın tahtaları damarı birbirine uysun diye yan yana dizilip seçilir.' },
+  { img: 'w_plane', alt: 'Usta meşe tahtanın kenarını el rendesiyle düzeltiyor', title: 'Rendelenir', text: 'Makine kaba işi yapar. Elinizin değeceği kenarları, köşeleri el rendesiyle yuvarlatırız; fark dokununca anlaşılır.' },
+  { img: 'w_glue', alt: 'Meşe tahtanın kenarına dizilmiş ceviz kavelalara tutkal sürülüyor', title: 'Kavelayla birleşir', text: 'Parçalar kavela ve zıvanayla birbirine geçer. Kavelalar cevizden tornalanır; meşenin üstünde koyu yuvarlaklar olarak görünür.' },
+  { img: 'w_oil', alt: 'Meşe tablaya bezle doğal yağ sürülüyor, yağ değen yer koyulaşıyor', title: 'Yağlanır', text: 'Yüzeye vernik değil doğal yağ süreriz. Ağaç nefes alır, dokusu elinize gelir. Yıllar sonra çizik olursa zımparalanır, yeniden yağlanır.' },
+];
+const woods = [
+  { name: 'Meşe', text: 'Açık bal rengi, belirgin damar. Serttir, çizilmeye dayanır; yemek masası için ilk önerimiz.' },
+  { name: 'Ceviz', text: 'Koyu kahve, dalgalı damar. Zamanla hafifçe açılır, sıcaklaşır.' },
+  { name: 'Dişbudak', text: 'Krem rengi, düz ve iri damar. Üçünün en açığı; küçük odayı ferah gösterir.' },
+];
+---
+<Base title="Atölye ve mağaza" description="Kavela atölyesi ve mağazası: Rende Sokağı No: 12, Hasanpaşa, Kadıköy. 1994’ten beri masif ağaçtan mobilya. Pazartesi - Cumartesi 10:00 - 19:00." current="atolye/" overHero>
+  <section class="ahero on-dark">
+    <div class="ahero-media"><Pic name="w_wide" alt="Kavela atölyesi: tezgâhta işkencelerle tutulan meşe masa iskeleti, duvarda rendeler ve işkenceler, arkada istifli tahtalar" sizes="100vw" widths={[800, 1400, 2000]} eager /></div>
+    <div class="wrap ahero-in">
+      <p class="eyebrow">Atölye</p>
+      <h1 class="display h-xl">Hasanpaşa’da,<br />1994’ten beri.</h1>
+    </div>
+  </section>
+
+  <section class="sec story">
+    <div class="wrap story-grid">
+      <h2 class="display h-l" data-reveal>Aynı atölye, aynı tezgâh. Önüne bir mağaza ekledik.</h2>
+      <div class="story-txt" data-reveal>
+        <p class="lede">1994’ten beri Hasanpaşa’daki aynı atölyede üretiyoruz. Yıllarca yalnız sipariş üzerine çalıştık: müşteri ölçüyü getirdi, biz yaptık.</p>
+        <p>Sonra en çok istenen parçaları hazır tutmaya başladık. Bugün koleksiyonda 10 parça var; hepsi mağazada, hepsi 3 iş gününde teslim. İsteyen yine ölçüsünü getiriyor: koleksiyondaki her parçayı, ya da hiç yapmadığımız bir şeyi, onun evine göre yapıyoruz.</p>
+        <p>Mağazayla atölye arasında bir cam var. Masanıza bakarken arkada bir başkasının yapıldığını görürsünüz.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec making on-dark">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow" data-reveal>Nasıl yapıyoruz</p>
+        <h2 class="display h-l" data-reveal>Bir mobilya dört kez elden geçer.</h2>
+      </div>
+      <ol class="making-grid">
+        {making.map((m, i) => (
+          <li>
+            <div class="frame r45" data-reveal-img style={`--d:${(i % 4) * 0.08}s`}><Pic name={m.img} alt={m.alt} sizes="(min-width: 900px) 23vw, 80vw" /></div>
+            <div data-reveal><h3 class="display h-s"><span class="making-n">{i + 1}</span>{m.title}</h3><p class="muted">{m.text}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec woods">
+    <div class="wrap woods-grid">
+      <div class="frame r32" data-reveal-img><Pic name="m_samples" alt="Yan yana üç ağaç örneği: soldan sağa meşe, ceviz, dişbudak" sizes="(min-width: 900px) 50vw, 92vw" /></div>
+      <div class="woods-txt">
+        <p class="eyebrow" data-reveal>Üç ağaç</p>
+        <h2 class="display h-l" data-reveal>Meşe, ceviz, dişbudak.</h2>
+        <p class="muted" data-reveal>Hepsi masif. Kaplama ya da sunta kullanmayız. Örnekleri mağazada elinize alabilirsiniz.</p>
+        <dl data-reveal>{woods.map((w) => <div><dt class="display">{w.name}</dt><dd class="muted">{w.text}</dd></div>)}</dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec shop" id="magaza">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow" data-reveal>Mağaza</p>
+        <h2 class="display h-l" data-reveal>Gelin, oturun, çekmecesini açın.</h2>
+      </div>
+      <div class="shop-grid">
+        <div class="frame shop-a" data-reveal-img><Pic name="s_front" alt="Kavela mağazasının sokaktan görünüşü, vitrinde meşe masa ve sandalye" sizes="(min-width: 900px) 56vw, 92vw" /></div>
+        <div class="shop-card" data-reveal>
+          <dl>
+            <div><dt>Adres</dt><dd>Rende Sokağı No: 12<br />Hasanpaşa, Kadıköy / İstanbul</dd></div>
+            <div><dt>Saatler</dt><dd>{site.hours}<br />{site.closed}</dd></div>
+            <div><dt>WhatsApp</dt><dd>{site.whatsapp}</dd></div>
+            <div><dt>Telefon</dt><dd>{site.phone}</dd></div>
+          </dl>
+          <p class="small muted">Konsept çalışma olduğu için adres ve numaralar gerçek değildir.</p>
+          <div class="shop-actions">
+            <a class="btn btn-ink" href={waHref(visit)} data-wa data-wa-text={visit}><Wa /> Geleceğinizi yazın</a>
+            <a class="btn btn-line" href={url('koleksiyon/')}>Koleksiyon</a>
+          </div>
+        </div>
+        <div class="frame shop-b" data-reveal-img><Pic name="s_inside" alt="Mağazanın içi: masa, konsol ve kitaplık; arkada camın ardında atölye" sizes="92vw" widths={[800, 1400, 2000]} /></div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ahero { margin-top: calc(-1 * var(--header-h)); min-height: min(86svh, 900px); display: grid; align-items: end; overflow: hidden; isolation: isolate; }
+  .ahero-media { position: absolute; inset: 0; z-index: -1; }
+  .ahero-media :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .ahero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(20,16,12,.5) 0%, rgba(20,16,12,.05) 30%, rgba(20,16,12,.1) 50%, rgba(20,16,12,.8) 100%); }
+  .ahero-in { padding-block: 0 clamp(40px, 7vw, 88px); display: grid; gap: 18px; }
+
+  .story-grid { display: grid; gap: 32px; }
+  .story-txt { display: grid; gap: 18px; max-width: 40em; }
+  .story-txt p:not(.lede) { color: var(--muted); }
+  @media (min-width: 900px) { .story-grid { grid-template-columns: 1fr 1fr; gap: clamp(48px, 7vw, 120px); } }
+
+  .making-grid { display: grid; gap: 20px; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad); scrollbar-width: none; }
+  .making-grid::-webkit-scrollbar { display: none; }
+  .making-grid li { display: grid; gap: 18px; align-content: start; scroll-snap-align: center; }
+  .making-grid li div:last-child { display: grid; gap: 8px; }
+  .making-n { display: inline-grid; place-items: center; width: 1.7em; height: 1.7em; margin-right: .5em; border-radius: 50%; background: var(--kiln-l); color: var(--ink); font-family: var(--text); font-weight: 700; font-size: .7em; vertical-align: .12em; }
+  @media (min-width: 900px) { .making-grid { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; margin: 0; padding: 0; gap: 28px; } .making-grid li:nth-child(even) { margin-top: 64px; } }
+
+  .woods-grid { display: grid; gap: 36px; }
+  .woods-txt { display: grid; gap: 18px; align-content: center; }
+  .woods dl div { display: grid; grid-template-columns: 6.5em 1fr; gap: 12px; padding: 16px 0; border-top: 1px solid var(--line); align-items: baseline; }
+  .woods dl div:last-child { border-bottom: 1px solid var(--line); }
+  .woods dt { font-size: 1.3rem; }
+  @media (min-width: 900px) { .woods-grid { grid-template-columns: 1.1fr 1fr; gap: clamp(48px, 7vw, 120px); } }
+
+  .shop { padding-top: 0; }
+  .shop-grid { display: grid; gap: 20px; }
+  .shop-a { aspect-ratio: 3 / 2; }
+  .shop-b { aspect-ratio: 16 / 9; }
+  .shop-card { background: var(--card); border-radius: 24px; padding: clamp(22px, 3vw, 40px); display: grid; gap: 18px; align-content: center; box-shadow: inset 0 0 0 1px var(--line); }
+  .shop-card dl div { display: grid; grid-template-columns: 6em 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .shop-card dl div:first-child { border-top: 0; padding-top: 0; }
+  .shop-card dt { font-weight: 600; }
+  .shop-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  @media (min-width: 900px) { .shop-grid { grid-template-columns: 1.4fr 1fr; } .shop-b { grid-column: 1 / -1; aspect-ratio: 21 / 9; } }
+</style>

@@ -1,0 +1,21 @@
+{
+  "name": "kavela-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Kavela: mobilya atölyesi ve mağazası. Yurdakul Studio konsept çalışması.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "build:preview": "node scripts/build-preview.mjs",
+    "preview": "astro preview",
+    "check:preview": "node scripts/verify-preview.mjs out /kavela"
+  },
+  "dependencies": {
+    "astro": "7.3.8",
+    "sharp": "0.35.6"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}
