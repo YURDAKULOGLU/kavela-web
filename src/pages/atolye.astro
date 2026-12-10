@@ -42,7 +42,7 @@ const woods = [
         <p class="eyebrow" data-reveal>Nasıl yapıyoruz</p>
         <h2 class="display h-l" data-reveal>Bir mobilya dört kez elden geçer.</h2>
       </div>
-      <ol class="making-grid">
+      <ol class="making-grid" data-rail>
         {making.map((m, i) => (
           <li>
             <div class="frame r45" data-reveal-img style={`--d:${(i % 4) * 0.08}s`}><Pic name={m.img} alt={m.alt} sizes="(min-width: 900px) 23vw, 80vw" /></div>
@@ -128,4 +128,11 @@ const woods = [
   .shop-card dt { font-weight: 600; }
   .shop-actions { display: flex; flex-wrap: wrap; gap: 10px; }
   @media (min-width: 900px) { .shop-grid { grid-template-columns: 1.4fr 1fr; } .shop-b { grid-column: 1 / -1; aspect-ratio: 21 / 9; } }
+  @media (max-width: 899px) {
+    .ahero { min-height: min(70svh, 620px); }
+    .making-grid { gap: 14px; scroll-padding-inline: var(--pad); }
+    .making-grid li { scroll-snap-align: start; }
+    .shop-b { aspect-ratio: 3 / 2; }
+    .shop-actions .btn { flex: 1 1 auto; }
+  }
 </style>

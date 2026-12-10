@@ -34,7 +34,7 @@ const hello = 'Merhaba, özel üretim için yazıyorum.';
         <p class="eyebrow" data-reveal>Teslim ettiklerimiz</p>
         <h2 class="display h-l" data-reveal>Altı ev, altı ölçü.</h2>
       </div>
-      <div class="jobs">
+      <div class="jobs rail" data-rail style="--rail-w:84%">
         {works.map((w, i) => (
           <article class={`job ${i % 2 ? 'flip' : ''}`}>
             <div class="frame" data-reveal-img><Pic name={w.image} alt={w.alt} sizes="(min-width: 900px) 56vw, 92vw" /></div>
@@ -76,7 +76,7 @@ const hello = 'Merhaba, özel üretim için yazıyorum.';
         <h2 class="display h-l" data-reveal>Fiyatı üç şey belirler.</h2>
         <p class="lede muted" data-reveal>Keşiften önce rakam vermeyiz; yanlış olur. Ama neye göre değiştiğini baştan söyleriz, teklifte de kalem kalem yazarız.</p>
       </div>
-      <div class="price-grid">
+      <div class="price-grid rail" data-rail style="--rail-w:78%">
         <div data-reveal><div class="frame r32"><Pic name="w_timber" alt="Atölyede istiflenmiş meşe, ceviz ve dişbudak tahtalar" sizes="(min-width: 900px) 30vw, 92vw" /></div><h3 class="display h-s">Ağaç</h3><p class="muted">Ceviz meşeden, meşe dişbudaktan pahalıdır. Aynı iş üç ağaçta üç ayrı fiyata çıkar; teklifte üçünü de yazarız.</p></div>
         <div data-reveal style="--d:.08s"><div class="frame r32"><Pic name="d_emirgan" alt="Konsolun açık kapağı ve içindeki raf" sizes="(min-width: 900px) 30vw, 92vw" /></div><h3 class="display h-s">Ölçü ve bölme</h3><p class="muted">Büyüdükçe artar ama asıl farkı kapak ve çekmece sayısı yapar. Açık raf en ekonomik olandır.</p></div>
         <div data-reveal style="--d:.16s"><div class="frame r32"><Pic name="w_plane" alt="Usta meşe tahtanın kenarını el rendesiyle düzeltiyor" sizes="(min-width: 900px) 30vw, 92vw" /></div><h3 class="display h-s">Yerindeki iş</h3><p class="muted">Eğri duvar, eğimli tavan, dar merdiven. Yerinde alıştırma gerekiyorsa teklifte ayrı satırdır; sonradan çıkmaz.</p></div>
@@ -89,12 +89,12 @@ const hello = 'Merhaba, özel üretim için yazıyorum.';
       <div class="req-head">
         <p class="eyebrow">Ölçünüzü yazın</p>
         <h2 class="display h-l">Ne yaptırmak istiyorsunuz?</h2>
-        <p class="muted">Bildiğiniz kadarını doldurun; mesajınız yanda hazırlanır. Bu form hiçbir yere kayıt yapmaz: mesajı WhatsApp’ta siz gönderirsiniz, yerin fotoğrafını da oradan eklersiniz.</p>
+        <p class="muted">Bildiğiniz kadarını doldurun; mesajınız <span class="only-desk">yanda</span><span class="only-phone">aşağıda</span> hazırlanır. Bu form hiçbir yere kayıt yapmaz: mesajı WhatsApp’ta siz gönderirsiniz, yerin fotoğrafını da oradan eklersiniz.</p>
         <div class="req-preview" aria-live="polite">
           <p class="req-bubble" data-req-out></p>
         </div>
       </div>
-      <form class="req-form" data-req>
+      <form class="req-form" data-req data-dock-hide>
         <fieldset><legend>Mobilya</legend><div class="chips">{kinds.map((k, i) => <label class="chip"><input type="radio" name="ne" value={k} checked={i === 0} /><span>{k}</span></label>)}</div></fieldset>
         <div class="req-row">
           <label class="field"><span>Yaklaşık ölçü</span><input class="input" name="olcu" placeholder="ör. 340 cm genişlik, tavana kadar" autocomplete="off" /></label>
@@ -102,6 +102,9 @@ const hello = 'Merhaba, özel üretim için yazıyorum.';
         </div>
         <fieldset><legend>Ağaç</legend><div class="chips">{woods.map((w, i) => <label class="chip"><input type="radio" name="agac" value={w} checked={i === 0} /><span>{w}</span></label>)}</div></fieldset>
         <label class="field"><span>Eklemek istediğiniz</span><textarea class="input" name="not" rows="3" placeholder="ör. alt sıra kapaklı olsun, priz var"></textarea></label>
+        <div class="req-preview only-phone" aria-hidden="true">
+          <p class="req-bubble" data-req-out></p>
+        </div>
         <a class="btn btn-paper" href={waHref(hello)} data-wa data-wa-text={hello} data-req-cta><Wa /> Mesajı WhatsApp’ta açın</a>
       </form>
     </div>
@@ -164,15 +167,39 @@ const hello = 'Merhaba, özel üretim için yazıyorum.';
   .req-form .input::placeholder { color: color-mix(in srgb, var(--paper) 50%, transparent); }
   .req-form .input:focus { border-color: var(--paper); }
   .req-form .btn { justify-self: start; }
-  @media (min-width: 900px) { .req { grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); gap: clamp(48px, 7vw, 120px); } .req-row { grid-template-columns: 1.4fr 1fr; } .req-head { position: sticky; top: calc(var(--header-h) + 32px); } }
+  @media (min-width: 900px) { .req { grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); gap: clamp(48px, 7vw, 120px); } .req-row { grid-template-columns: 1.4fr 1fr; } .req-head { position: sticky; top: calc(var(--header-h) + 32px); } .req-form .req-preview { display: none; } }
 
   @media (min-width: 900px) { .qa-grid { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1fr); gap: 64px; } }
+  /* Phone: the six jobs are the opening picture (one swipe row right under the promise), the three price factors
+     are a second row, and the message preview sits under the fields, just above its button. */
+  @media (max-width: 899px) {
+    .top { padding-top: 36px; gap: 0; }
+    .top-txt { gap: 18px; }
+    .top-img { display: none; }
+    .top-actions { width: 100%; }
+    .top-actions .btn { flex: 1 1 auto; }
+    #isler { padding-top: 44px; }
+    .jobs { gap: 14px; }
+    .job { gap: 16px; align-content: start; }
+    .job .frame { aspect-ratio: 4 / 3; }
+    .job-txt { gap: 6px; align-content: start; }
+    .job-txt .muted { margin-top: 4px; }
+    .how { gap: 28px; }
+    .how li { padding: 18px 0; grid-template-columns: 44px 1fr; }
+    .price-grid { gap: 14px; }
+    .req { gap: 28px; }
+    .req-head .req-preview { display: none; }
+    .req-form { gap: 20px; }
+    .req-form .req-preview { margin-top: 0; }
+    .req-form .btn { justify-self: stretch; }
+  }
 </style>
 
 <script>
   document.addEventListener('astro:page-load', () => {
     const form = document.querySelector<HTMLFormElement>('[data-req]');
-    const out = document.querySelector<HTMLElement>('[data-req-out]');
+    const outs = document.querySelectorAll<HTMLElement>('[data-req-out]');
+    const out = outs[0];
     const cta = document.querySelector<HTMLAnchorElement>('[data-req-cta]');
     if (!form || !out || !cta) return;
     const val = (name: string) => ((form.elements.namedItem(name) as HTMLInputElement | RadioNodeList)?.value || '').trim();
@@ -184,7 +211,7 @@ const hello = 'Merhaba, özel üretim için yazıyorum.';
       if (val('not')) lines.push(`Not: ${val('not')}`);
       lines.push('Yerin fotoğrafını birazdan gönderiyorum.');
       const msg = lines.join('\n');
-      out.textContent = msg;
+      outs.forEach((o) => { o.textContent = msg; });
       cta.dataset.waText = msg;
       cta.href = cta.href.split('?')[0] + '?text=' + encodeURIComponent(msg);
     };

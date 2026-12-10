@@ -20,11 +20,13 @@ const first = 'Merhaba, Kanlıca yemek masasını 180 × 90 cm, meşe olarak ist
         class={wd.id === 'mese' && l.cm === 180 ? 'is-on' : ''} data-shot={`${wd.id}-${l.cm}`} />
     )))}
     <p class="sp-dim num" aria-hidden="true"><span data-sp-dim>180 × 90 cm</span></p>
+    <p class="sp-dots" aria-hidden="true">{lengths.map((l) => <i data-sp-dot={l.cm} class={l.cm === 180 ? 'is-on' : ''}></i>)}</p>
   </div>
   <div class="sp-panel">
     <fieldset>
       <legend>Boy</legend>
       <div class="chips">
+        <span class="sp-lab" aria-hidden="true">Boy</span>
         {lengths.map((l) => (
           <label class="chip"><input type="radio" name="sp-len" value={l.cm} data-w={l.w} data-seats={l.seats} checked={l.cm === 180} /><span class="num">{l.cm} cm</span></label>
         ))}
@@ -33,6 +35,7 @@ const first = 'Merhaba, Kanlıca yemek masasını 180 × 90 cm, meşe olarak ist
     <fieldset>
       <legend>Ağaç</legend>
       <div class="chips">
+        <span class="sp-lab" aria-hidden="true">Ağaç</span>
         {woods.map((wd) => (
           <label class="chip"><input type="radio" name="sp-wood" value={wd.id} data-label={wd.label} checked={wd.id === 'mese'} /><span><i class="swatch" style={`background:${wd.color}`}></i>{wd.label}</span></label>
         ))}
@@ -59,6 +62,29 @@ const first = 'Merhaba, Kanlıca yemek masasını 180 × 90 cm, meşe olarak ist
   legend { font-size: .88rem; font-weight: 600; padding: 0; margin-bottom: 12px; color: color-mix(in srgb, var(--paper) 72%, transparent); }
   .sp-sum { display: grid; gap: 8px; padding-top: 24px; border-top: 1px solid color-mix(in srgb, var(--paper) 22%, transparent); min-height: 7.2em; align-content: start; }
   .sp-panel .btn { justify-self: start; }
+  .sp-lab, .sp-dots { display: none; }
+  /* Phone: photograph, both choices, the answer and the button fit one screen, so the photo you are changing
+     is always in sight. Swiping the photo changes the length. */
+  @media (max-width: 999px) {
+    .sp { gap: 16px; }
+    .sp-stage { aspect-ratio: 5 / 4; touch-action: pan-y; }
+    .sp-dim { left: 12px; bottom: 12px; font-size: .9rem; }
+    .sp-dots { display: flex; gap: 6px; position: absolute; right: 16px; bottom: 22px; }
+    .sp-dots i { width: 7px; height: 7px; border-radius: 50%; background: color-mix(in srgb, var(--paper) 55%, transparent); box-shadow: 0 0 0 1px rgba(31,27,23,.18); transition: width .35s var(--ease), background-color .2s; }
+    .sp-dots i.is-on { width: 20px; border-radius: 4px; background: var(--paper); }
+    .sp-panel { gap: 10px; }
+    fieldset { display: block; }
+    legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+    .chips { display: flex; flex-wrap: nowrap; gap: 6px; align-items: center; }
+    .chips :global(.chip) { flex: 1 1 auto; }
+    .sp-lab { flex: 0 0 2.6em; }
+    .sp-lab { display: block; font-size: .84rem; font-weight: 600; color: color-mix(in srgb, var(--paper) 72%, transparent); }
+    .chips :global(.chip span) { width: 100%; justify-content: center; padding: 0 .5em; font-size: .92rem; gap: .4em; white-space: nowrap; }
+    .chips :global(.swatch) { width: 13px; height: 13px; }
+    .sp-sum { margin-top: 6px; padding-top: 14px; gap: 6px; min-height: 8.4em; }
+    .sp-sum .muted { font-size: .96rem; line-height: 1.45; }
+    .sp-panel .btn { justify-self: stretch; }
+  }
 </style>
 
 <script>
@@ -76,6 +102,7 @@ const first = 'Merhaba, Kanlıca yemek masasını 180 × 90 cm, meşe olarak ist
         const woodName = wood.dataset.label!.toLocaleLowerCase('tr');
         const stock = cm === 180 && wood.value === 'mese';
         root.querySelectorAll<HTMLElement>('[data-shot]').forEach((el) => el.classList.toggle('is-on', el.dataset.shot === `${wood.value}-${cm}`));
+        root.querySelectorAll<HTMLElement>('[data-sp-dot]').forEach((el) => el.classList.toggle('is-on', el.dataset.spDot === len.value));
         title.textContent = `Kanlıca · ${cm} × ${w} cm · ${woodName}`;
         dim.textContent = `${cm} × ${w} cm`;
         note.textContent = stock
@@ -89,6 +116,17 @@ const first = 'Merhaba, Kanlıca yemek masasını 180 × 90 cm, meşe olarak ist
         ctaLabel.textContent = stock ? 'Bu masayı isteyin' : 'Bu ölçünün fiyatını sorun';
       };
       root.addEventListener('change', update);
+      // swipe the photograph: left = longer, right = shorter
+      const stage = root.querySelector<HTMLElement>('.sp-stage');
+      let x0 = 0, y0 = 0;
+      stage?.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+      stage?.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+        if (Math.abs(dx) < 36 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+        const all = [...root.querySelectorAll<HTMLInputElement>('input[name="sp-len"]')];
+        const next = all[all.findIndex((i) => i.checked) + (dx < 0 ? 1 : -1)];
+        if (next) { next.checked = true; update(); }
+      }, { passive: true });
     });
   };
   document.addEventListener('astro:page-load', init);

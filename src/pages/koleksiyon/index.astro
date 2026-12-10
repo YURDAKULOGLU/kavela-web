@@ -40,6 +40,17 @@ import { products, groups } from '../../data/products';
   .list { padding-block: clamp(36px, 5vw, 64px) clamp(72px, 9vw, 130px); }
   .pgrid :global(.pcard[hidden]) { display: none; }
   .cta-band { padding-bottom: clamp(72px, 9vw, 130px); }
+  @media (max-width: 899px) {
+    .top { padding-top: 36px; gap: 16px; }
+    /* one row of filters that scrolls sideways instead of wrapping */
+    .filter { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 6px calc(-1 * var(--pad)) 0; padding-inline: var(--pad); }
+    .filter::-webkit-scrollbar { display: none; }
+    .filter :global(.chip) { flex: none; }
+    .filter :global(.chip span) { white-space: nowrap; }
+    .list { padding-block: 28px 56px; }
+    .cta-band { padding-bottom: 60px; }
+    .band-txt :global(.btn) { width: 100%; }
+  }
   .band-card { display: grid; border-radius: 28px; overflow: hidden; }
   .band-txt { padding: clamp(28px, 5vw, 72px); display: grid; gap: 18px; justify-items: start; align-content: center; }
   .band-img { border-radius: 0; aspect-ratio: 4 / 3; }
