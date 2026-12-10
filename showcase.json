@@ -1,11 +1,136 @@
 {
   "name": "Kavela",
-  "role": { "tr": "Konsept çalışma · web sitesi, Reels, reklam seti", "en": "Concept work · website, Reels, ad set" },
+  "role": {
+    "tr": "Konsept çalışma · web sitesi, Reels, reklam seti",
+    "en": "Concept work · website, Reels, ad set"
+  },
   "detail": {
     "tr": "İstanbul'da uydurma bir mobilya atölyesi ve mağazası için baştan sona kurulan marka: isim, logo, fiyatlı hazır koleksiyon, boyu ve ağacı seçilen masa, özel üretim için ölçü formu ve WhatsApp'ta hazır gelen mesaj.",
     "en": "A brand built end to end for an invented furniture workshop and shop in Istanbul: name, logo, a priced ready-made collection, a table whose length and wood you choose, a made-to-measure request form, and a message that arrives ready in WhatsApp."
   },
   "shot": "showcase/shot.webp",
   "logo": "showcase/logo.svg",
-  "plate": "light"
+  "plate": "light",
+  "accent": "#D98A52",
+  "reels": [
+    {
+      "id": "hazir-ve-ozel",
+      "title": "Hazırı mağazada, özeli atölyede",
+      "video": "showcase/reels/hazir-ve-ozel.mp4",
+      "poster": "showcase/reels/hazir-ve-ozel.webp",
+      "seconds": 21.6
+    },
+    {
+      "id": "ayni-masa",
+      "title": "Aynı masa, sizin ölçünüzde",
+      "video": "showcase/reels/ayni-masa.mp4",
+      "poster": "showcase/reels/ayni-masa.webp",
+      "seconds": 16.0
+    },
+    {
+      "id": "kavela-ne-demek",
+      "title": "Kavela ne demek?",
+      "video": "showcase/reels/kavela-ne-demek.mp4",
+      "poster": "showcase/reels/kavela-ne-demek.webp",
+      "seconds": 15.0
+    }
+  ],
+  "ads": [
+    {
+      "id": "acilis/hazir",
+      "headline": "Bu masa mağazada hazır",
+      "text": "Masif meşe Kanlıca masa mağazamızda hazır. 68.500 TL; teslimat ve kurulum dahil, 3 iş gününde evinizde.",
+      "description": "Hasanpaşa, Kadıköy",
+      "cta": "WhatsApp Mesajı Gönder",
+      "frames": [
+        {
+          "image": "showcase/ads/acilis/hazir__ana__feed_4x5.webp",
+          "placement": "feed_4x5",
+          "unit": "ana"
+        },
+        {
+          "image": "showcase/ads/acilis/hazir__ana__story_9x16.webp",
+          "placement": "story_9x16",
+          "unit": "ana"
+        }
+      ]
+    },
+    {
+      "id": "acilis/olcu",
+      "headline": "Aynı masa, sizin ölçünüzde",
+      "text": "Aynı masa 140, 180, 240 ya da 300 cm. Ölçünüzü yazın, çizelim.",
+      "description": "Teslim 4-6 hafta",
+      "cta": "WhatsApp Mesajı Gönder",
+      "frames": [
+        {
+          "image": "showcase/ads/acilis/olcu__k-180__carousel_4x5.webp",
+          "placement": "carousel_4x5",
+          "unit": "k-180"
+        },
+        {
+          "image": "showcase/ads/acilis/olcu__k-140__carousel_4x5.webp",
+          "placement": "carousel_4x5",
+          "unit": "k-140"
+        },
+        {
+          "image": "showcase/ads/acilis/olcu__k-240__carousel_4x5.webp",
+          "placement": "carousel_4x5",
+          "unit": "k-240"
+        },
+        {
+          "image": "showcase/ads/acilis/olcu__k-300__carousel_4x5.webp",
+          "placement": "carousel_4x5",
+          "unit": "k-300"
+        },
+        {
+          "image": "showcase/ads/acilis/olcu__ana__feed_4x5.webp",
+          "placement": "feed_4x5",
+          "unit": "ana"
+        },
+        {
+          "image": "showcase/ads/acilis/olcu__ana__story_9x16.webp",
+          "placement": "story_9x16",
+          "unit": "ana"
+        }
+      ]
+    },
+    {
+      "id": "acilis/ozel",
+      "headline": "Ölçünüze göre mobilya",
+      "text": "Hazır ölçü evinize uymuyorsa ölçünüze göre yaparız. Çizim ve fiyat 3 iş gününde, teslim 4-6 haftada.",
+      "description": "Hasanpaşa, Kadıköy",
+      "cta": "WhatsApp Mesajı Gönder",
+      "frames": [
+        {
+          "image": "showcase/ads/acilis/ozel__ana__feed_4x5.webp",
+          "placement": "feed_4x5",
+          "unit": "ana"
+        },
+        {
+          "image": "showcase/ads/acilis/ozel__ana__story_9x16.webp",
+          "placement": "story_9x16",
+          "unit": "ana"
+        }
+      ]
+    },
+    {
+      "id": "acilis/imza",
+      "headline": "Kavela ne demek?",
+      "text": "Kavela, iki ahşabı birbirine bağlayan ahşap pimdir. Biz başını saklamayız: iki yuvarlak görürseniz bizim işimizdir.",
+      "description": "Mobilya atölyesi, Kadıköy",
+      "cta": "WhatsApp Mesajı Gönder",
+      "frames": [
+        {
+          "image": "showcase/ads/acilis/imza__ana__feed_4x5.webp",
+          "placement": "feed_4x5",
+          "unit": "ana"
+        },
+        {
+          "image": "showcase/ads/acilis/imza__ana__story_9x16.webp",
+          "placement": "story_9x16",
+          "unit": "ana"
+        }
+      ]
+    }
+  ]
 }
