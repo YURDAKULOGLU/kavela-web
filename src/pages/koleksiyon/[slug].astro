@@ -47,7 +47,7 @@ const woods = ['Meşe', 'Ceviz', 'Dişbudak'];
           {p.specs.map(([k, v]) => <div><dt>{k}</dt><dd class="num">{v}</dd></div>)}
         </dl>
 
-        <form class="pdp-custom" data-custom data-name={full} data-dock-hide>
+        <form class="pdp-custom" data-custom data-name={full}>
           <h2 class="display h-m">Bu ölçü size uymuyor mu?</h2>
           <p class="muted">{p.custom} Fiyatı 3 iş günü içinde yazarız; onayınızdan sonra 4-6 haftada teslim ederiz.</p>
           <label class="field"><span>İstediğiniz ölçü</span><input class="input" name="olcu" inputmode="text" placeholder={`Hazır ölçü: ${p.dims}`} autocomplete="off" /></label>
